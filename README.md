@@ -15,11 +15,18 @@
 
 ## Запуск в Docker (Nginx, HTTP порт 80)
 
+Готовый multi-arch образ (`linux/amd64`, `linux/arm64`) автоматически публикуется в GitHub Container Registry:
+
 ```bash
+docker run -d --name aviacod-2027 -p 8080:80 ghcr.io/langfunnydev/aviacod-2027-web:latest
+```
+
+Или через Compose / локальную сборку:
+
+```bash
+docker compose pull && docker compose up -d
+# либо локальная сборка:
 docker compose up -d --build
-# или напрямую:
-docker build -t aviacod-2027:latest .
-docker run -d --name aviacod-2027 -p 8080:80 aviacod-2027:latest
 ```
 
 Эндпоинт проверки здоровья: `GET /healthz` → `200 ok`.

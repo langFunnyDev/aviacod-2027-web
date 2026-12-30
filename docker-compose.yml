@@ -1,7 +1,7 @@
 services:
   web:
+    image: ghcr.io/langfunnydev/aviacod-2027-web:latest
     build: .
-    image: aviacod-2027:latest
     container_name: aviacod-2027
     restart: unless-stopped
     ports:

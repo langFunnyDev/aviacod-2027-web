@@ -3,7 +3,6 @@
   const video = document.getElementById("greeting-video");
   const overlay = document.getElementById("autoplay-overlay");
   const overlayLabel = document.getElementById("autoplay-label");
-  const shareBtn = document.getElementById("share-btn");
   const openButtons = document.querySelectorAll("[data-open-video]");
   const closeButtons = document.querySelectorAll("[data-close-video]");
 
@@ -101,40 +100,6 @@
     hash === "#video"
   ) {
     openVideoModal({ fromAutoplay: true });
-  }
-
-  // Share / copy link button
-  if (shareBtn) {
-    const shareUrl = "https://2027.aviacod.ru/?play=1";
-    const defaultText = shareBtn.textContent;
-    let resetTimer = null;
-
-    shareBtn.addEventListener("click", async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "С Новым 2027 годом! — АВИАКОД",
-            text: "Новогодний посадочный талон и видео-поздравление от команды Авиакод",
-            url: shareUrl,
-          });
-          return;
-        } catch {
-          // User dismissed native share or fallback to clipboard
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        shareBtn.textContent = "✓ Ссылка скопирована";
-      } catch {
-        shareBtn.textContent = shareUrl;
-      }
-
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        shareBtn.textContent = defaultText;
-      }, 2400);
-    });
   }
 
   // Gentle ASCII Snow Background

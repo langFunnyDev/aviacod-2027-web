@@ -13,6 +13,17 @@
 - `CNAME` — привязка домена `2027.aviacod.ru` к GitHub Pages.
 - `.nojekyll` — прямая раздача статических файлов на GitHub Pages.
 
+## Запуск в Docker (Nginx, HTTP порт 80)
+
+```bash
+docker compose up -d --build
+# или напрямую:
+docker build -t aviacod-2027:latest .
+docker run -d --name aviacod-2027 -p 8080:80 aviacod-2027:latest
+```
+
+Эндпоинт проверки здоровья: `GET /healthz` → `200 ok`.
+
 ## Деплой на GitHub Pages
 
 1. В настройках репозитория **Settings → Pages**:

@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.venv
+.DS_Store
+.nojekyll
+CNAME
+README.md
+pyproject.toml
+uv.lock
+aviacode_logo
+Поздравление с новым 2027 годом.mp4
+Dockerfile
+docker-compose.yml

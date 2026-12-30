@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: aviacod-2027:latest
+    container_name: aviacod-2027
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"

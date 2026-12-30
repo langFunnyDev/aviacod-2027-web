@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Новым 2027 годом! — Посадочный талон | АВИАКОД</title>
+  <meta name="description" content="Рейс NY2027: из 2026 в 2027. Новогодний посадочный талон и видео-поздравление от команды Авиакод для клиентов и партнёров.">
+  <meta name="theme-color" content="#101a2c">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://2027.aviacod.ru/">
+  <meta property="og:title" content="С Новым 2027 годом! — Посадочный талон от АВИАКОД">
+  <meta property="og:description" content="Рейс NY2027 · 31DEC26 → 2027. Нажмите на билет, чтобы посмотреть новогоднее видео-поздравление команды Авиакод.">
+  <meta property="og:image" content="https://2027.aviacod.ru/assets/og-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Посадочный талон Авиакод на рейс NY2027 — С Новым 2027 годом">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="С Новым 2027 годом! — Посадочный талон от АВИАКОД">
+  <meta name="twitter:description" content="Рейс NY2027 · Нажмите на посадочный талон, чтобы открыть новогоднее видео-поздравление.">
+  <meta name="twitter:image" content="https://2027.aviacod.ru/assets/og-card.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="status-pill" aria-label="Статус рейса NY2027">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>BOARDING NOW</span>
+      <span class="status-sep" aria-hidden="true">·</span>
+      <span>FLIGHT NY2027</span>
+      <span class="status-sep" aria-hidden="true">·</span>
+      <span>AVIAKOD IT</span>
+    </div>
+
+    <article class="boarding-pass" aria-label="Посадочный талон Авиакод — Новый год 2027">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Main ticket body -->
+      <div class="pass-main">
+        <header class="pass-header">
+          <h1 class="pass-title">
+            BOARDING PASS / ПОСАДОЧНЫЙ ТАЛОН <span class="title-dash">-</span> NEW YEAR 2027
+          </h1>
+
+          <dl class="meta-grid">
+            <div class="meta-row meta-row--3">
+              <div class="meta-item">
+                <dt>CARRIER:</dt>
+                <dd>AVIAKOD IT / АВИАКОД</dd>
+              </div>
+              <div class="meta-item">
+                <dt>FLIGHT:</dt>
+                <dd>NY2027</dd>
+              </div>
+              <div class="meta-item">
+                <dt>DATE:</dt>
+                <dd>31DEC26</dd>
+              </div>
+            </div>
+
+            <div class="meta-row meta-row--2">
+              <div class="meta-item">
+                <dt>FROM:</dt>
+                <dd>2026 (PRESENT)</dd>
+              </div>
+              <div class="meta-item">
+                <dt>TO:</dt>
+                <dd>2027 (NEW HORIZONS)</dd>
+              </div>
+            </div>
+
+            <div class="meta-row meta-row--1">
+              <div class="meta-item">
+                <dt>PASSENGER:</dt>
+                <dd>CLIENTS &amp; PARTNERS / КЛИЕНТАМ И ПАРТНЕРАМ</dd>
+              </div>
+            </div>
+
+            <div class="meta-row meta-row--3">
+              <div class="meta-item">
+                <dt>GATE:</dt>
+                <dd>IT-AVIA</dd>
+              </div>
+              <div class="meta-item">
+                <dt>SEAT:</dt>
+                <dd>2027A</dd>
+              </div>
+              <div class="meta-item">
+                <dt>BOARDING TIME:</dt>
+                <dd>23:59</dd>
+              </div>
+            </div>
+          </dl>
+        </header>
+
+        <hr class="dashed-rule" aria-hidden="true">
+
+        <!-- Middle illustration + interactive ASCII laptop -->
+        <section class="pass-middle" aria-label="Новогодняя иллюстрация и видео-поздравление">
+          <div class="scene-wrap">
+            <img
+              src="assets/scene-art.png"
+              alt="Самолёт, диспетчерская вышка Airport Control Tower / IT Hub, новогодняя ёлка и символ 2027 года в авиационной гарнитуре"
+              class="scene-art"
+              width="687"
+              height="281"
+              decoding="async"
+            >
+          </div>
+
+          <div class="laptop-column">
+            <button
+              type="button"
+              class="laptop-trigger"
+              data-open-video
+              aria-label="Смотреть новогоднее видео-поздравление"
+            >
+              <div class="laptop-shell">
+                <div class="laptop-lid">
+                  <div class="laptop-screen">
+                    <div class="term-lines" aria-hidden="true">
+                      <div class="term-line"><span class="term-prompt">[&gt;]</span> AIRPORT IT</div>
+                      <div class="term-line"><span class="term-indent"> -&gt;</span> AIRLINES</div>
+                      <div class="term-line"><span class="term-indent"> -&gt;</span> 2027 FLIGHTS OK<span class="term-cursor">_</span></div>
+                      <div class="term-stars">* * * * * * * * * *</div>
+                    </div>
+                    <div class="screen-cta">
+                      <span class="play-badge" aria-hidden="true">▶</span>
+                      <span>PLAY VIDEO</span>
+                    </div>
+                  </div>
+                </div>
+                <svg class="laptop-base" viewBox="0 0 260 54" fill="none" aria-hidden="true">
+                  <path d="M24 3 H236 L256 44 Q257 49 251 49 H9 Q3 49 4 44 Z" stroke="#1a1e24" stroke-width="2" fill="#f6f4ee"/>
+                  <line x1="24" y1="13" x2="236" y2="13" stroke="#1a1e24" stroke-width="1.6" stroke-dasharray="10 6"/>
+                  <line x1="18" y1="22" x2="242" y2="22" stroke="#1a1e24" stroke-width="1.6" stroke-dasharray="10 6"/>
+                  <line x1="14" y1="31" x2="246" y2="31" stroke="#1a1e24" stroke-width="1.6" stroke-dasharray="12 6"/>
+                  <rect x="98" y="36" width="64" height="9" rx="1.5" stroke="#1a1e24" stroke-width="1.8" fill="none"/>
+                </svg>
+              </div>
+            </button>
+
+            <div class="greeting-headline">
+              <div>С НОВЫМ 2027 ГОДОМ!</div>
+              <div>HAPPY NEW YEAR 2027!</div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="dashed-rule" aria-hidden="true">
+
+        <!-- Footer greeting message & signature -->
+        <footer class="pass-footer">
+          <p class="footer-message">
+            <span class="msg-salutation">ДОРОГИЕ КОЛЛЕГИ И ПАРТНЕРЫ!</span>
+            <span>СПАСИБО, ЧТО ВЫБИРАЕТЕ АВИАКОД В КАЧЕСТВЕ IT-ПАРТНЕРА ДЛЯ АЭРОПОРТОВ И АВИАКОМПАНИЙ.</span>
+            <span>ЖЕЛАЕМ ВАМ В 2027 ГОДУ НАДЕЖНЫХ МАРШРУТОВ, БЕСПЕРЕБОЙНЫХ СИСТЕМ И НОВЫХ ВЫСОТ!</span>
+          </p>
+
+          <div class="footer-signoff">
+            <div class="signoff-left">С УВАЖЕНИЕМ, КОМАНДА АВИАКОД</div>
+            <div class="signoff-right">
+              <span class="signoff-brand">AVIAKOD IT / АВИАКОД_</span>
+              <pre class="ascii-logo" aria-label="Авиакод"> _/\_  авиа
+(___)  код_</pre>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Perforation divider with circular ticket punch notches -->
+      <div class="perforation" aria-hidden="true">
+        <span class="notch notch--start"></span>
+        <span class="perf-line"></span>
+        <span class="notch notch--end"></span>
+      </div>
+
+      <!-- Right tear-off stub with real PDF417 + QR code -->
+      <aside class="pass-stub" aria-label="Отрывной корешок со штрихкодом PDF417 и QR-кодом">
+        <button
+          type="button"
+          class="stub-interactive"
+          data-open-video
+          title="Нажмите или отсканируйте код, чтобы посмотреть видео-поздравление"
+          aria-label="Открыть видео-поздравление (или отсканируйте PDF417 / QR-код)"
+        >
+          <span class="stub-hint" aria-hidden="true">
+            <span class="stub-hint-dot"></span>
+            SCAN / PLAY
+          </span>
+
+          <div class="barcode-wrap">
+            <img
+              src="assets/pdf417-vertical.svg"
+              alt="PDF417 штрихкод со ссылкой на видео-поздравление 2027.aviacod.ru"
+              class="pdf417 pdf417--vertical"
+              width="38"
+              height="128"
+            >
+            <img
+              src="assets/pdf417-horizontal.svg"
+              alt="PDF417 штрихкод со ссылкой на видео-поздравление 2027.aviacod.ru"
+              class="pdf417 pdf417--horizontal"
+              width="128"
+              height="38"
+            >
+          </div>
+
+          <div class="qr-wrap">
+            <img
+              src="assets/qr.svg"
+              alt="QR-код на видео-поздравление https://2027.aviacod.ru/?play=1"
+              class="qr-code"
+              width="96"
+              height="96"
+            >
+          </div>
+        </button>
+      </aside>
+    </article>
+
+    <!-- Action bar under ticket -->
+    <div class="action-bar">
+      <button type="button" class="btn btn--primary" data-open-video>
+        <span class="btn-icon" aria-hidden="true">▶</span>
+        <span>Смотреть видео-поздравление</span>
+        <span class="btn-duration">0:30</span>
+      </button>
+
+      <div class="action-secondary">
+        <a
+          href="assets/og-card.png"
+          download="aviacod-2027-boarding-pass.png"
+          class="btn btn--ghost"
+        >
+          ↓ Скачать открытку с QR
+        </a>
+        <button type="button" class="btn btn--ghost" id="share-btn">
+          ↗ Поделиться ссылкой
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vertical Video Greeting Modal -->
+  <div
+    class="modal"
+    id="video-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-video></div>
+
+    <div class="modal-shell">
+      <div class="modal-bar">
+        <div class="modal-heading" id="modal-title">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span>FLIGHT NY2027 · ВИДЕО-ПОЗДРАВЛЕНИЕ</span>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-video
+          aria-label="Закрыть видео"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="video-frame">
+        <video
+          id="greeting-video"
+          class="greeting-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/video-poster.jpg"
+        >
+          <source src="assets/newyear2027.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+          <a href="assets/newyear2027.mp4">Скачать видео-поздравление</a>.
+        </video>
+
+        <!-- Shown when ?play=1 autoplay is muted or blocked by browser policy -->
+        <button
+          type="button"
+          class="autoplay-overlay"
+          id="autoplay-overlay"
+          hidden
+        >
+          <span class="autoplay-pill" id="autoplay-label">🔊 Включить звук</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

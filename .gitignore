@@ -1,0 +1,8 @@
+.DS_Store
+.idea/
+.venv/
+__pycache__/
+pyproject.toml
+uv.lock
+Поздравление с новым 2027 годом.mp4
+

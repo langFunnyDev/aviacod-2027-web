@@ -23,6 +23,7 @@
         overlay.hidden = false;
       });
     } else {
+      // Coming from QR / PDF417 (?play=1): try with sound first, then fall back cleanly
       video.muted = false;
       video.play().catch(() => {
         video.muted = true;
@@ -118,7 +119,7 @@
           });
           return;
         } catch {
-          // User dismissed native share
+          // User dismissed native share or fallback to clipboard
         }
       }
 
@@ -136,12 +137,13 @@
     });
   }
 
-  // Minimal subtle winter snow on light backdrop
+  // Gentle ASCII Snow Background
   const canvas = document.getElementById("snow-canvas");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext("2d");
+    const glyphs = ["*", "·", "+", "˚", "·", "*"];
     let width = 0;
     let height = 0;
     let flakes = [];
@@ -155,7 +157,7 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = Math.min(34, Math.max(14, Math.floor(width / 42)));
+      const targetCount = Math.min(55, Math.max(22, Math.floor(width / 28)));
       if (flakes.length === 0) {
         flakes = Array.from({ length: targetCount }, () => makeFlake(true));
       } else if (flakes.length < targetCount) {
@@ -168,38 +170,37 @@
     function makeFlake(randomY) {
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -12,
-        vy: 0.22 + Math.random() * 0.42,
-        vx: (Math.random() - 0.5) * 0.2,
+        y: randomY ? Math.random() * height : -16,
+        vy: 0.25 + Math.random() * 0.55,
+        vx: (Math.random() - 0.5) * 0.28,
         phase: Math.random() * Math.PI * 2,
-        r: 1.5 + Math.random() * 2.2,
-        alpha: 0.22 + Math.random() * 0.35,
-        blue: Math.random() < 0.35,
+        size: 10 + Math.random() * 8,
+        alpha: 0.14 + Math.random() * 0.3,
+        glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
       };
     }
 
     function tick() {
       ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.vy;
-        f.phase += 0.01;
-        f.x += f.vx + Math.sin(f.phase) * 0.16;
+        f.phase += 0.012;
+        f.x += f.vx + Math.sin(f.phase) * 0.18;
 
-        if (f.y > height + 12) {
+        if (f.y > height + 18) {
           flakes[i] = makeFlake(false);
           continue;
         }
-        if (f.x < -12) f.x = width + 12;
-        if (f.x > width + 12) f.x = -12;
+        if (f.x < -16) f.x = width + 16;
+        if (f.x > width + 16) f.x = -16;
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = f.blue
-          ? `rgba(51, 108, 255, ${f.alpha * 0.45})`
-          : `rgba(255, 255, 255, ${Math.min(0.9, f.alpha + 0.35)})`;
-        ctx.fill();
+        ctx.font = `500 ${f.size}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = `rgba(235, 243, 255, ${f.alpha})`;
+        ctx.fillText(f.glyph, f.x, f.y);
       }
 
       rafId = window.requestAnimationFrame(tick);
